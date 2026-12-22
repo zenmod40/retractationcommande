@@ -235,8 +235,10 @@
     var postMax = parseInt(form.getAttribute('data-post-max'), 10) || 0;
     var total = 0;
     var tooBig = false;
+    var photos = [];
     form.querySelectorAll('input[type="file"]').forEach(function (input) {
       Array.prototype.forEach.call(input.files || [], function (f) {
+        photos.push(f);
         total += f.size;
         if (photoMax && f.size > photoMax) {
           tooBig = true;
@@ -254,6 +256,12 @@
     }
 
     var formData = new FormData(form);
+    // Les champs photo laissés vides partiraient comme des fichiers sans nom,
+    // que certains pare-feu bloquent : seules les photos choisies sont envoyées.
+    formData.delete('rc_photos[]');
+    photos.forEach(function (f) {
+      formData.append('rc_photos[]', f);
+    });
     formData.append('ajax', '1');
     var idOrder = formData.get('id_order');
 

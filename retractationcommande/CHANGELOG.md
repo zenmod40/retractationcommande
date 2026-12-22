@@ -2,6 +2,11 @@
 
 Toutes les évolutions notables du module. Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/).
 
+## [Non publié]
+
+### Corrigé
+- **Les champs photo laissés vides ne sont plus envoyés.** Une demande sans photo transmettait quatre fichiers vides au serveur, ce que certains pare-feu applicatifs (WAF) peuvent bloquer. Seules les photos choisies par le client partent désormais.
+
 ## [1.7.1] — 2026-12-11
 
 ### Ajouté
